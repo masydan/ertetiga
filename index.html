@@ -478,10 +478,10 @@
     // 1. KONFIGURASI SUPABASE (GANTI DENGAN PROJECT URL & ANON KEY ANDA)
     // =========================================================================
     const SUPABASE_URL = "https://ibwjmkbvnjhhxaekbefa.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_VEQQR9LqiIoCBJYjUiVIBQ_vY4ZEdDI";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_VEQQR9LqiIoCBJYjUiVIBQ_vY4ZEdDI";
 
     const isConfigured = SUPABASE_URL.startsWith("http") && !SUPABASE_URL.includes("ISI_DENGAN");
-    const db = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const db = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 
     // =========================================================================
     // 2. STATE APLIKASI
@@ -514,7 +514,7 @@
       if (!isConfigured) {
         const banner = document.getElementById("connection-banner");
         banner.classList.remove("hidden");
-        banner.innerHTML = "⚠️ <b>Mode Pratinjau Offline:</b> Masukkan <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> pada kode <code>index.html</code> agar terhubung ke database warga.";
+        banner.innerHTML = "⚠️ <b>Mode Pratinjau Offline:</b> Masukkan <code>SUPABASE_URL</code> dan <code>SUPABASE_PUBLISHABLE_KEY</code> pada kode <code>index.html</code> agar terhubung ke database warga.";
         loadDemoFallback();
         updateAuthUI();
         return;
